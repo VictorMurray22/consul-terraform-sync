@@ -80,6 +80,7 @@ services = {
     }
     node_meta = {
       consul-network-segment = ""
+      k                      = "v"
     }
     cts_user_defined_meta = {}
   },
