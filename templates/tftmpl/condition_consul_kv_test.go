@@ -22,7 +22,7 @@ func TestConsulKVCondition_hcatQuery(t *testing.T) {
 				},
 				false,
 			},
-			"\"key-path\" ",
+			"\"key-path\"",
 		},
 		{
 			"all_parameters",
@@ -34,7 +34,7 @@ func TestConsulKVCondition_hcatQuery(t *testing.T) {
 				},
 				false,
 			},
-			"\"key-path\" \"dc=dc2\" \"ns=test-ns\" ",
+			"\"key-path\" \"dc=dc2\" \"ns=test-ns\"",
 		},
 	}
 
@@ -64,7 +64,7 @@ func TestConsulKVCondition_appendTemplate(t *testing.T) {
 				SourceIncludesVar: false,
 			},
 			`
-{{- with $kv := keyExistsGet "path" "dc=dc1" "ns=test-ns"  }}
+{{- with $kv := keyExistsGet "path" "dc=dc1" "ns=test-ns" }}
   {{- /* Empty template. Detects changes in Consul KV */ -}}
 {{- end}}
 `,
@@ -82,7 +82,7 @@ func TestConsulKVCondition_appendTemplate(t *testing.T) {
 			},
 			`
 consul_kv = {
-{{- with $kv := keyExistsGet "path" "dc=dc1" "ns=test-ns"  }}
+{{- with $kv := keyExistsGet "path" "dc=dc1" "ns=test-ns" }}
   {{- if .Exists }}
   "{{ .Path }}" = "{{ .Value }}"
   {{- end}}
@@ -102,10 +102,10 @@ consul_kv = {
 				SourceIncludesVar: false,
 			},
 			`
-{{- with $kv := keys "path" "dc=dc1" "ns=test-ns"  }}
-	{{- range $k, $v := $kv }}
-		{{- /* Empty template. Detects changes in Consul KV */ -}}
-	{{- end}}
+{{- with $kv := keys "path" "dc=dc1" "ns=test-ns" }}
+  {{- range $k, $v := $kv }}
+  {{- /* Empty template. Detects changes in Consul KV */ -}}
+  {{- end}}
 {{- end}}
 `,
 		},
@@ -122,10 +122,10 @@ consul_kv = {
 			},
 			`
 consul_kv = {
-{{- with $kv := keys "path" "dc=dc1" "ns=test-ns"  }}
-	{{- range $k := $kv }}
-	"{{ .Path }}" = "{{ .Value }}"
-	{{- end}}
+{{- with $kv := keys "path" "dc=dc1" "ns=test-ns" }}
+  {{- range $k := $kv }}
+  "{{ .Path }}" = "{{ .Value }}"
+  {{- end}}
 {{- end}}
 }
 `,
